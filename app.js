@@ -55,10 +55,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // ----------------------------------------------------
     const typedTextSpan = document.getElementById('typed-text');
     const roles = [
-        "Software Engineer specialized in smart AI tools and backend services.",
-        "Full Stack NLP Developer building explainable text classifiers.",
-        "Backend Developer passionate about clean database architectures.",
-        "Developer who loves solving complex graph theory curriculum models."
+        "Software & AI Systems Engineer building production-ready LLM solutions.",
+        "Full-Stack Developer crafting RAG pipelines, FastAPI backends & React UIs.",
+        "Engineering intelligent agent systems, graph models & clean REST services.",
+        "Passionate about clean code, high performance, and real-world impact."
     ];
     let roleIndex = 0;
     let charIndex = 0;
@@ -108,6 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Clicking either header or toggle executes expand/collapse
         const toggleDossier = (e) => {
+            if (e.target.closest('.dossier-action-btn')) return;
             e.stopPropagation();
             
             const isActive = card.classList.contains('active');
@@ -159,68 +160,126 @@ document.addEventListener('DOMContentLoaded', () => {
     // Preconfigured response definitions (formatted monospaced technical feedback logs)
     const commandResponses = {
         '/help': `
-<span class="text-yellow">[TERMINAL SIMULATOR] AVAILABLE SHORTCUTS:</span>
-  <span class="text-green">/about</span>       Learn about my background and code philosophy.
-  <span class="text-green">/skills</span>      List my technical skills and competencies.
-  <span class="text-green">/projects</span>    Summarize my key software projects.
-  <span class="text-green">/contact</span>     Get my contact information and social links.
-  <span class="text-green">/clear</span>       Clear the terminal history.
+<span class="text-yellow">[DEVELOPER TERMINAL] AVAILABLE COMMAND SHORTCUTS:</span>
+  <span class="text-green">/about</span>       Background, degree, and university details.
+  <span class="text-green">/experience</span>  Industry internship experience timeline.
+  <span class="text-green">/projects</span>    Featured engineering projects archive.
+  <span class="text-green">/skills</span>      Technical skills breakdown and competencies.
+  <span class="text-green">/achievements</span>LeetCode stats, hackathon awards &amp; certs.
+  <span class="text-green">/contact</span>     Direct email, phone, and social profile links.
+  <span class="text-green">/clear</span>       Clear the terminal screen.
         `,
         '/about': `
-<span class="text-cyan">[SEARCH RESULTS: Vrunda's Profile]</span>
+<span class="text-cyan">[CANDIDATE BACKGROUND & EDUCATION]</span>
 --------------------------------------------------------------------------
-<span class="text-green">Role:</span> Software &amp; AI Engineer
-<span class="text-green">My Focus:</span> I love building smart AI tools and reliable backend services. 
-I focus on writing clean, readable code where machine learning fits 
-naturally into robust backend pipelines, ensuring high performance 
-and data privacy.
+<span class="text-green">Name:</span> Vrunda Patel
+<span class="text-green">Degree:</span> B.Tech in Computer Science &amp; Engineering
+<span class="text-green">University:</span> Ahmedabad University (2022–2026) | CGPA: 3.21/4.00
+<span class="text-green">Current Role:</span> Trainee Engineer Intern @ Aarav Solutions (March 2026–Present)
+<span class="text-green">Focus:</span> Generative AI (LLMs, RAG, Gemini API, Ollama), Odoo 19 ERP 
+development, relational database architecture (SQL, PostgreSQL, DBMS), 
+and modern full-stack web engineering.
+--------------------------------------------------------------------------
+        `,
+        '/experience': `
+<span class="text-cyan">[ENGINEERING INTERNSHIPS & LEADERSHIP]</span>
+--------------------------------------------------------------------------
+<span class="text-green">// ENGINEERING INTERNSHIPS</span>
+<span class="text-yellow">[01] Trainee Engineer Intern — Aarav Solutions (March 2026 – Present)</span>
+   Stack: Python, XML, PostgreSQL, OWL Framework, Odoo 19 ERP
+   • Developed &amp; customized Odoo 19 ERP modules (Hotel POS, Reservations).
+
+<span class="text-yellow">[02] Database Design Intern — SEWA (July 2025 – Sep 2025)</span>
+   Focus: Field Research, ER Diagrams, Relational Schemas
+   • Designed normalized relational database schema for a 10+ entity system.
+
+<span class="text-yellow">[03] MERN Stack Intern — RadixWeb (May 2025 – July 2025)</span>
+   Stack: React.js, Node.js, Express.js, MongoDB, REST APIs, JWT Auth
+   • Developed full-stack e-commerce features, JWT auth, cart &amp; database flows.
+
+<span class="text-green">// LEADERSHIP &amp; ACADEMIC MENTORSHIP</span>
+<span class="text-yellow">[04] Teaching Assistant (DBMS) — Ahmedabad University (Jan 2026 – May 2026)</span>
+   Focus: SQL Query Optimization, Database Normalization, Indexing, B-Trees
+   • Supported 140+ students in SQL, relational algebra &amp; 1NF-3NF schema design.
+
+<span class="text-yellow">[05] Top Contributor &amp; Technical Mentor — Winter of Code (AUPC)</span>
+   Focus: Open Source Mentorship &amp; Code Reviews
+   • Recognized by AUPC for guiding students in open-source projects.
 --------------------------------------------------------------------------
         `,
         '/skills': `
-<span class="text-cyan">[SEARCH RESULTS: Technical Skills]</span>
+<span class="text-cyan">[TECHNICAL SKILLS MATRIX]</span>
 --------------------------------------------------------------------------
-<span class="text-yellow">Category             Skill Competency                 Level</span>
+<span class="text-yellow">Category             Skill Competency                 Proficiency</span>
 --------------------------------------------------------------------------
-Software &amp; AI        Retrieval-Augmented Gen (RAG)    [ 94% - ADVANCED ]
-Software &amp; AI        Transformers (DistilBERT)        [ 90% - ADVANCED ]
-Software &amp; AI        Explainable AI (SHAP/LIME)       [ 96% - EXPERT   ]
-Software &amp; AI        ChromaDB Vector Store            [ 88% - ADVANCED ]
-Backend &amp; Systems    Python (FastAPI, NetworkX)       [ 98% - EXPERT   ]
-Backend &amp; Systems    Odoo ERP Integration             [ 85% - ADVANCED ]
-Backend &amp; Systems    PostgreSQL / Index tuning        [ 87% - ADVANCED ]
-Workflows            Git / Version Control / CLI      [ 95% - EXPERT   ]
+Languages            Python, SQL, JS, TS, C/C++, Bash  [ EXPERT   ]
+Generative AI        Gemini API, LangChain, RAG, LLMs [ EXPERT   ]
+Local LLMs / Vector  Ollama (LLaMA 3), ChromaDB, spaCy [ EXPERT   ]
+Backend &amp; ERP        Django REST, FastAPI, Odoo 19     [ EXPERT   ]
+Databases            PostgreSQL, SQLite, MongoDB      [ ADVANCED ]
+Frontend &amp; Tools     React, Next.js, Docker, Git      [ EXPERT   ]
 --------------------------------------------------------------------------
         `,
         '/projects': `
-<span class="text-cyan">[SEARCH RESULTS: Key Projects]</span>
+<span class="text-cyan">[FEATURED ENGINEERING PROJECTS]</span>
 --------------------------------------------------------------------------
-<span class="text-green">[REF_01] Academic Curriculum Graph Analyzer</span>
-   A Python tool to map university curriculums, locate prerequisite 
-   bottlenecks, and help academic advisors find clear student paths.
-   
-<span class="text-green">[REF_02] RAG-Based AI Academic Copilot</span>
-   A smart advisor chatbot combining ChromaDB vector search and local LLMs 
-   (Ollama) to give students accurate academic guidance.
+<span class="text-green">[PROJECT #01] Curriculum Analysis &amp; AI Academic Copilot (2026)</span>
+   Stack: Python, LangChain, ChromaDB, LLaMA 3, Django REST, spaCy, WeasyPrint
+   • Mapped 50+ course dependencies into a DAG (15+ topological metrics).
+   • Django REST backend with spaCy skill extraction &amp; ChromaDB vector search.
+   • Student readiness advisor using local LLaMA 3 (Ollama).
+   • LangChain syllabus comparison tool exporting PDF advice reports.
+   Link: <a href="https://github.com/vrunda2005" target="_blank" style="color: #00e676;">[GitHub Repo]</a>
 
-<span class="text-green">[REF_03] Multi-Model Sentiment Pipeline &amp; XAI</span>
-   A text classification service benchmarking DistilBERT, TF-IDF, and 
-   BiLSTMs, explained clearly with SHAP and LIME tools.
+<span class="text-green">[PROJECT #02] Personalized AI Financial Advisor (2026)</span>
+   Stack: React, TypeScript, FastAPI, Python, PostgreSQL, Docker, Gemini API
+   • Full-stack finance advisor simulating purchase verdicts &amp; coaching.
+   • Hybrid AI pipeline combining cash-flow math with LLM reasoning.
+   • Dynamic prompt injection using 5+ user profile data points.
+   • Schema validation enforcing strict JSON outputs.
+   Links: <a href="https://github.com/vrunda2005" target="_blank" style="color: #00e676;">[GitHub Repo]</a> | <a href="https://vrunda2005.github.io" target="_blank" style="color: #00e676;">[Live Website]</a>
 
-<span class="text-green">[REF_04] Odoo Enterprise Library System</span>
-   A custom Odoo library management system with clean relational databases, 
-   solid user access permissions, and optimized workflows.
+<span class="text-green">[PROJECT #03] TakeNote - AI Notes Featured (2025)</span>
+   Stack: React, Next.js, Gemini API, Tailwind, PostgreSQL, Prisma, CryptoJS
+   • Instant summaries, grammar suggestions &amp; tags via Gemini API.
+   • Decrypts encrypted notes locally before sending to AI.
+   • API response length &amp; temperature management for token cost control.
+   Links: <a href="https://github.com/vrunda2005" target="_blank" style="color: #00e676;">[GitHub Repo]</a> | <a href="https://vrunda2005.github.io" target="_blank" style="color: #00e676;">[Live Website]</a>
+
+<span class="text-green">[PROJECT #04] Epsilon Program Recruitment (2024)</span>
+   Stack: React, MongoDB, NodeJs, Tailwind CSS, Express
+   • Multi-role web app with JWT user/admin authentication flows.
+   • 6 core product modules (donations, testimonials, news, quizzes, etc).
+   • Role-based admin panel for content and donation oversight.
+   Links: <a href="https://github.com/vrunda2005" target="_blank" style="color: #00e676;">[GitHub Repo]</a> | <a href="https://vrunda2005.github.io" target="_blank" style="color: #00e676;">[Live Website]</a>
+--------------------------------------------------------------------------
+        `,
+        '/achievements': `
+<span class="text-cyan">[ACHIEVEMENTS & CERTIFICATIONS]</span>
+--------------------------------------------------------------------------
+<span class="text-yellow">Category             Description</span>
+--------------------------------------------------------------------------
+LeetCode             Max Rating 1446 | 421+ DSA Problems Solved
+Odoo Hackathon       Top 250 of 19,000+ Teams Nationwide
+WMC 5.0              Best Backend Website Award
+Winter of Code       Top Contributor (AUPC)
+AWS Academy          Cloud Foundations &amp; Data Engineering
+Google Cloud         Cybersecurity Certificate
+Postman              API Fundamentals Student Expert
 --------------------------------------------------------------------------
         `,
         '/contact': `
-<span class="text-cyan">[SEARCH RESULTS: Contact Channels]</span>
+<span class="text-cyan">[CONTACT CHANNELS & PROFILES]</span>
 --------------------------------------------------------------------------
 Channel            Link / Address
 --------------------------------------------------------------------------
-GitHub             <a href="https://github.com" target="_blank" style="color: #00e676;">https://github.com/vrunda</a>
-LinkedIn           <a href="https://linkedin.com" target="_blank" style="color: #00e676;">https://linkedin.com/in/vrunda</a>
-Developer Mail     <a href="mailto:contact@vrunda.dev" style="color: #3377ff;">contact@vrunda.dev</a>
+Email 1            <a href="mailto:vrunda12005@gmail.com" style="color: #3377ff;">vrunda12005@gmail.com</a>
+Email 2            <a href="mailto:vrunda.p@ahduni.edu.in" style="color: #3377ff;">vrunda.p@ahduni.edu.in</a>
+Phone              +91 94283 03089 (Ahmedabad, India)
+GitHub             <a href="https://github.com/vrunda2005" target="_blank" style="color: #00e676;">https://github.com/vrunda2005</a>
+LinkedIn           <a href="https://linkedin.com/in/vrunda2005" target="_blank" style="color: #00e676;">https://linkedin.com/in/vrunda2005</a>
+LeetCode           <a href="https://leetcode.com/vrunda2005" target="_blank" style="color: #00e676;">https://leetcode.com/vrunda2005</a>
 --------------------------------------------------------------------------
-<span class="text-yellow">Tip: Use the copy button in the section below to copy my primary email address!</span>
         `
     };
 
@@ -291,7 +350,7 @@ Did you mean to run: <span class="text-yellow">/help</span>, <span class="text-y
 
     if (copyEmailBtn && copySuccessMsg) {
         copyEmailBtn.addEventListener('click', () => {
-            const emailText = "contact@vrunda.dev";
+            const emailText = "vrunda12005@gmail.com";
             
             navigator.clipboard.writeText(emailText).then(() => {
                 copySuccessMsg.style.display = 'block';
@@ -301,7 +360,7 @@ Did you mean to run: <span class="text-yellow">/help</span>, <span class="text-y
                     copySuccessMsg.style.display = 'none';
                 }, 2500);
             }).catch(err => {
-                console.error('Could not copy email channel address: ', err);
+                console.error('Could not copy email address: ', err);
             });
         });
     }

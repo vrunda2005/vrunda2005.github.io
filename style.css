@@ -376,24 +376,46 @@ section {
 /* Hero Content Styling */
 .system-code-tag {
     font-family: var(--font-mono);
-    font-size: 0.9rem;
-    color: var(--accent-cobalt-light);
+    font-size: 0.85rem;
+    color: var(--accent-emerald);
     margin-bottom: 1.5rem;
     letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    background: rgba(0, 230, 118, 0.08);
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(0, 230, 118, 0.2);
+}
+
+.status-indicator-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-emerald);
+    border-radius: 50%;
+    margin-right: 0.6rem;
+    box-shadow: 0 0 8px var(--accent-emerald);
+    animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.8; }
 }
 
 .hero-title {
-    font-size: 4.5rem;
-    line-height: 1.05;
+    font-size: 4.2rem;
+    line-height: 1.08;
     margin-bottom: 2rem;
     letter-spacing: -0.03em;
     text-transform: uppercase;
 }
 
 .hero-subtitle {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     color: var(--text-dark-secondary);
-    max-width: 650px;
+    max-width: 700px;
     line-height: 1.6;
     margin-bottom: 3.5rem;
     min-height: 50px; /* Prevent layout shift */
@@ -407,7 +429,19 @@ section {
 
 .hero-actions {
     display: flex;
-    gap: 1.5rem;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.btn-tertiary {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-dark-primary);
+    border: 1px solid var(--border-dark-heavy);
+}
+
+.btn-tertiary:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: var(--text-dark-primary);
 }
 
 /* Scroll indicator */
@@ -588,6 +622,68 @@ section {
     border: 1px solid var(--border-light);
     color: var(--text-light-secondary);
     padding: 0.2rem 0.6rem;
+}
+
+.tag-year {
+    background-color: var(--accent-cobalt);
+    color: #ffffff;
+    border-color: var(--accent-cobalt);
+    font-weight: 700;
+}
+
+.dossier-actions-bar {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.dossier-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.45rem 0.9rem;
+    color: var(--text-light-primary);
+    background-color: rgba(15, 15, 15, 0.04);
+    border: 1px solid var(--border-light-heavy);
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    letter-spacing: 0.03em;
+}
+
+.dossier-action-btn:hover {
+    background-color: var(--accent-cobalt);
+    color: #ffffff;
+    border-color: var(--accent-cobalt);
+    transform: translateY(-2px);
+    box-shadow: 3px 3px 0px #000000;
+}
+
+.dossier-action-btn.dossier-live-btn {
+    background-color: rgba(0, 230, 118, 0.1);
+    border-color: rgba(0, 230, 118, 0.4);
+    color: #007a3d;
+}
+
+.dossier-action-btn.dossier-live-btn:hover {
+    background-color: var(--accent-emerald);
+    color: #0a0b0f;
+    border-color: var(--accent-emerald);
+    box-shadow: 3px 3px 0px #000000;
+}
+
+.tech-stack-box {
+    background-color: rgba(15, 15, 15, 0.03);
+    border: 1px solid var(--border-light-heavy);
+    padding: 0.8rem 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-light-primary);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
 }
 
 .dossier-toggle {
@@ -937,6 +1033,100 @@ section {
     font-family: var(--font-mono);
     font-size: 0.8rem;
     color: var(--accent-cobalt);
+}
+
+/* Section Achievements & Certifications (LIGHT PANEL) */
+.section-achievements {
+    background-color: var(--bg-light);
+    color: var(--text-light-primary);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.8rem;
+    margin-top: 3rem;
+    margin-bottom: 4rem;
+}
+
+.achievement-card {
+    background-color: var(--bg-light-secondary);
+    border: 1px solid var(--border-light-heavy);
+    padding: 2rem;
+    box-shadow: 4px 4px 0px #0f0f0f;
+    transition: var(--transition-smooth);
+}
+
+.achievement-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0px var(--accent-cobalt);
+    border-color: var(--accent-cobalt);
+}
+
+.achievement-badge {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent-cobalt);
+    background: rgba(0, 51, 255, 0.08);
+    border: 1px solid var(--accent-cobalt);
+    padding: 0.2rem 0.6rem;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.achievement-card h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+.achievement-card p {
+    font-size: 0.92rem;
+    color: var(--text-light-secondary);
+    line-height: 1.5;
+}
+
+.certifications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.cert-card {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    background-color: var(--bg-light-secondary);
+    border: 1px solid var(--border-light-heavy);
+    padding: 1.2rem 1.5rem;
+    box-shadow: 4px 4px 0px #0f0f0f;
+    transition: var(--transition-smooth);
+}
+
+.cert-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--accent-emerald);
+    border-color: var(--accent-emerald);
+}
+
+.cert-icon {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.cert-info h5 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.cert-info p {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-light-secondary);
 }
 
 /* 7. Contact & Connect Section (DARK PANEL) */
